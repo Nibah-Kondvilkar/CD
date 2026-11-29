@@ -73,7 +73,7 @@ plot of the graph
  
 
 (iv) node with the lowest degree
-
+>	V(g)$name[degree(g)==min(degree(g))]
  
 (v)	the adjacency list
 >	neighbors(g,1)
