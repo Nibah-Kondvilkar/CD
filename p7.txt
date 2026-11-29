@@ -1,0 +1,26 @@
+PRACTICAL 7
+
+Create sociograms for the persons-by-persons network and the committee-by-committee network 
+for a given relevant problem. Create a one-mode network and two-node network for the same.
+
+>	person_committee <- read.csv("P7.csv", row.names = 1)
+>	
+>	# Create bipartite graph
+>	g_bipartite <- graph.incidence(as.matrix(person_committee))
+>	# Two-mode plot
+>	plot(g_bipartite,
++ vertex.color = bipartite_mapping(g_bipartite)$type,
++ vertex.label.color = "black",
++ vertex.shape = c("circle", "square")[bipartite_mapping(g_bipartite)$type + 1],
++ layout = layout_as_bipartite,
++ main = "Two-mode (Person–Committee) Network")
+
+
+>	# One-mode person network
+>	g_person <- bipartite_projection(g_bipartite)$proj1
+>	plot(g_person, main = "Person-by-Person Network")
+
+
+>	# One-mode committee network
+>	g_committee <- bipartite.projection(g_bipartite)$proj2
+>	plot(g_committee, main = "Committee-by-Committee Network")

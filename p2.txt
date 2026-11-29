@@ -1,0 +1,26 @@
+PRACTICAL 2
+
+Perform following tasks:
+(i)View data collection forms and/or import one-mode/two-mode datasets; 
+(ii) Basic Networks matrices transformations
+
+(i)	View data collection forms and/or import one-mode/two-mode datasets
+>	getwd()
+>	setwd("C:/Users/Kondv/Downloads/SNA")
+>	nodes <- read.csv("Dataset1-Media-Example-NODES.csv", header = TRUE, as.is = TRUE)
+>	links <- read.csv("Dataset1-Media-Example-EDGES.csv", header = TRUE, as.is = TRUE)
+>	head(nodes)
+>	head(links)
+
+ 
+
+ 
+(ii) Basic Networks matrices transformations
+
+>	net <- graph_from_data_frame(d=links, vertices=nodes, directed=T)
+>	plot(net)
+>       as.matrix(net)
+
+ 
+
+

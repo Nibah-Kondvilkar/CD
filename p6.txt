@@ -1,0 +1,24 @@
+PRACTICAL 6
+
+Write a program to exhibit structural equivalence, 
+automatic equivalence, and regular equivalence from a network.
+
+>	library(igraph)
+>	library(network)
+>	library(sna)
+>	setwd(“C:/Users/Kondv/Downloads/SNA”)
+>	links2 <- read.csv("Dataset2-Media-User-Example-EDGES.csv", header=T)
+>	net <- as.network(links2, matrix.type= “edgelist”)
+>	eq<-equiv.clust(net) #Clusters nodes based on equivalence (structural, automorphic, regular)
+>	par(mar=c(5,4,4,2) +0.1)
+>	plot(eq)
+
+
+>	# Calculate structural distance using network object (NOT the data frame)
+>	g.se<-sedist(net)
+>	plot(g.se)
+
+
+>	# Blockmodeling
+>	b <- blockmodel(net, eq, k=3)
+>	plot(b)

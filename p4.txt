@@ -1,0 +1,28 @@
+PRACTICAL 4
+
+For a given network find the following:
+(i)	Length of the shortest path from a given node to another node;
+(ii)	the density of the graph;
+
+(i)	Length of the shortest path from a given node to another node;
+>	library(igraph)
+>	matt <- as.matrix(read.table(text = "node A B C D
++ A 7 5 0 0
++ B 7 0 0 2
++ C 0 6 0 0
++ D 4 0 1 0", header=T))
+>	nodes <- matt[,1] # Get node names from first column
+>	matt <- matt[,-1] # Remove the first column (now only numbers)
+>	colnames(matt) <- rownames(matt) <- nodes # Assign the node names to object colnames & rownames > matt[is.na(matt)] <- 0 # Replaces blank values with 0
+>	g <- graph_from_adjacency_matrix(matt, weighted = TRUE)
+>	plot(g)
+>	
+>	plot(g, edge.label=E(g)$weight)
+>	s.paths <- shortest.paths(g, algorithm = "dijkstra")
+>	print(s.paths)
+>	shortest.paths(g, v="A", to="B")
+
+
+(ii)	the density of the graph;
+>	d = edge_density(g)
+>	d

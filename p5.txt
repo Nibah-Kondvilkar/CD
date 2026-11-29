@@ -1,0 +1,23 @@
+PRACTICAL 5
+
+Write a program to distinguish between a network as a matrix, a network as an edge list, and a network as a sociogram 
+(or "network graph") using 3 distinct networks representatives of each.
+
+>	library(igraph)
+>	
+>	ng <- graph_from_literal(
++ Aarav++Gaurav,
++ Gaurav-+Bharat,
++ Bharat-+Esha,
++ Esha++Farhan,
++ Charu-+Aarav,
++ Charu-+Esha,
++ Charu++Deepak,
++ Charu++Bharat,
++ Deepak++Aarav,
++ Deepak++Bharat
++ )
+>	
+>	as_adjacency_matrix(ng) # Network as matrix
+>	E(ng) # Network as edge list
+>	plot(ng) # Network as graph/sociogram
